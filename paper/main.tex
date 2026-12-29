@@ -1,0 +1,396 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Gravity from Exchange},pdfauthor={Jonathan Washburn}}
+\title{Gravity from Exchange\\[5pt]\large Spherical focusing, material clocks and the pressure of hydrogen}
+\author{Jonathan Washburn}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A clock inside a spherical shell sends light pulses to a second clock outside.
+What properties of the shell determine the interval between arrivals?
+We propose a local rule for transporting the area radius with a two-component
+material state. In a specified family of exchange costs, invariance under a
+common null addition selects the coefficient two. We give the extra conditions
+needed to transfer this coefficient to a continuum law and integrate two of
+its equations along one outgoing ray. We then calculate a material input
+independently of gravity. Electron exchange raises the dilute pressure of
+polarized hydrogen in a precise differential sense. The simplest homogeneous
+material field requires the opposite sign for the total pressure. This
+disagreement limits the physical interpretation of the clock calculation.
+\end{abstract}
+
+\section{What an unchanged contribution selects}
+Let a sphere of area $4\pi r^2$ have material coordinates $h\in\mathbb R^2$.
+A local comparison assigns a cost to the difference between two states.
+We adopt the following normalization, with the empty state at $h=0$,
+\[
+ s=\sqrt{1+|h|^2},\quad U=(s,h),\quad S=s-1,\quad
+ J(i,j)=\langle U_i,U_j\rangle-1 .
+\]
+Here $\langle(s,h),(t,g)\rangle=st-h\cdot g$ compares internal states.
+In particular $S$ is the cost relative to the empty state. The combination
+$X=rU$ has squared norm $r^2$. Its interpretation as the quantity transported
+between neighbors is a physical hypothesis.
+
+\begin{proposition}
+For the equal-clock-rate kinetic link
+$L_k=k r_i r_j J(i,j)-(r_i-r_j)^2$, adding the same future null vector to
+both $X_i$ and $X_j$ preserves every link cost exactly when $k=2$.
+\end{proposition}
+\begin{proof}
+Expanding gives $L_2=-\langle X_j-X_i,X_j-X_i\rangle$, which is invariant.
+Conversely, start with $(1,0,0)$ and $(3,0,0)$ and add $(12,12,0)$ to both.
+The new radii are $5$ and $9$, and the new inner product is $51$.
+Thus $-4=6k-16$, as required.
+\end{proof}
+An unchanged contribution cancels in the difference even though each local
+state changes. Actual access to this preparation and invariance of the
+kinetic cost are assumptions. Stored energy can change.
+
+\newpage
+\section{How a material change focuses a ray}
+Let $\lambda$ be an affine parameter on a radial null ray. For derivatives
+in directions $i,j$, write
+\[
+ P_{ij}=\partial_i h\cdot\partial_j h-
+ \frac{(h\cdot\partial_i h)(h\cdot\partial_j h)}{s^2},
+ \qquad E_\lambda=P_{\lambda\lambda}/2.
+\]
+The comparison with a neighbor at affine offset $e$ costs
+$e^2 E_\lambda+o(e^2)$ for a twice differentiable field. Indeed,
+$\langle U,U'\rangle=0$ and
+$\langle U,U''\rangle=-\langle U',U'\rangle=P_{\lambda\lambda}$.
+The central observer reads a neighbor's radius multiplied by $1+J$.
+We require the symmetric second difference of these readings to vanish to
+second order. Projecting onto the central state gives
+\begin{equation}\label{focus}
+ \underbrace{\langle U,(rU)''\rangle=0}_{\text{[Assumed]}}
+ \quad\Longrightarrow\quad
+ \boxed{\frac{r''}{r}=-P_{\lambda\lambda}=-2E_\lambda}.
+\end{equation}
+By Cauchy--Schwarz, $P_{\lambda\lambda}\ge |h'|^2/s^2$.
+A changing state therefore reduces the expansion of the sphere.
+The radius can still increase. A reading $r(1+\eta J)$ would give
+$-2\eta E_\lambda$ instead. The projection specifies a particular reading.
+
+\paragraph{Failure at finite spacing.}
+Take successive collinear internal boosts of equal rapidity, so
+$1+J=d>1$ for neighbors and $2d^2-1$ across two steps. For radii
+$y,x,1,x,y$, exact averaging at both spacings requires
+\[
+ dx=1,\qquad d(y+1)=2x,\qquad (2d^2-1)y=1.
+\]
+Elimination gives $2(d^2-1)^2=0$, a contradiction. Equation~\eqref{focus}
+is a local limit.
+
+\paragraph{A separate route from the link to the continuum.}
+Take null labels $u=t-x$, $v=t+x$, and $ds^2=O\,du\,dv-r^2d\Omega^2$,
+$O>0$. Restrict the mixed equation to
+$r_{uv}=-r_u r_v/r+OrH/4$, $H=KS-1/r^2$ with a common focusing
+coefficient $K$ and flat empty calibration. Let $J_e$ be the sum of squared radii at
+time offsets $\pm e$ minus the sum at spatial offsets $\pm e$. Taylor
+expansion gives $J_e/e^2\to4(r^2)_{uv}=2Or^2H$.
+Assume a separate clock balance
+\[
+ e^2 s_e(kA_e-1)-J_e=o(e^2),\qquad A_e\to r^2S,\quad s_e\to2Oz .
+\]
+Here $A_e$ weights the site cost by radius squared and $s_e$ converts the
+local clock reading, with the same $z$ in empty and loaded cells.
+Division yields $r^2H=z(kr^2S-1)$. The empty cell fixes $z=1$ and one
+loaded cell fixes $K=k$. A limiting site cost $\gamma S$ gives $K=\gamma k$.
+The indicated limits and balance are independent of the link symmetry.
+
+\newpage
+\section{A comparison between two clocks}
+In the same null coordinates, put $\ell=\log O$ and $B=r_u r_v+O/4$.
+We study the following spherical system in dimensionless units.
+The side equations express~\eqref{focus}. We adopt the mixed equations
+and material evolution as additional dynamics.
+\begin{align}
+ r_{ii}-\ell_i r_i&=-rP_{ii}\quad(i=u,v),&
+ r_{uv}&=-B/r+OrS/2,\label{side}\\
+ \ell_{uv}&=2B/r^2-2P_{uv},&
+ h_{uv}&=(P_{uv}-Os/4)h-(r_u h_v+r_v h_u)/r.\label{mat}
+\end{align}
+Label successive outgoing pulses by $u$. On one expanding ray choose
+$v=r$, so $r_v=1$ there. Define $\alpha=r_u$, $F=-4\alpha/O>0$,
+$\mu=r(1-F)$ and $E=P_{rr}/2$ along the ray. The $vv$ equation gives
+$(\log O)'=2rE$. Differentiating $O\mu=rO+4r\alpha$ and using
+$\alpha'=-B/r+OrS/2$ gives $(O\mu)'=2Or^2(S+E)$.
+
+Let the shell extend from $a$ to $R$, with a regular empty interior
+$\mu(a)=0$. Integrating both equations yields
+\begin{equation}\label{clock}
+ W(r)=\frac{O(r)}{O(R)}=\exp\left[-2\int_r^R qE(q)\,dq\right],
+ \qquad \mu(R)=2\int_a^R W(r)r^2(S+E)\,dr .
+\end{equation}
+A clock at fixed radius has $dv/du=-\alpha$ at its intersection with
+this ray. Hence $d\tau/du=O\sqrt F/2$ and
+\[
+ \boxed{\frac{d\tau_a}{d\tau_R}=\frac{W(a)}{\sqrt{1-\mu(R)/R}}}.
+\]
+In an empty exterior $\mu$ and $O$ are constant along the ray in this
+gauge. With asymptotically flat normalization $O(R)=2$, the inner rate
+relative to infinity is $W(a)$. A finite receiver needs the denominator.
+
+\paragraph{A prescribed shell.}
+Take $a=1$, $R=2$, $\psi=\epsilon\sin^2(\pi(r-1))$ and
+$h=(\sinh\psi,0)$ on the shell, zero elsewhere. Then
+$S=\cosh\psi-1$, $E=(\psi')^2/2$ and
+$W(1)=\exp(-3\pi^2\epsilon^2/4)$ by symmetry.
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrr}
+\hline
+$\epsilon$ & $W(1)$ & $\mu(2)$ & $W(1)/\sqrt{1-\mu(2)/2}$ \\
+\hline
+0.05 & 0.98166467 & 0.03049854 & 0.98923621 \\
+0.10 & 0.92865123 & 0.11894876 & 0.95756293 \\
+\hline
+\end{tabular}
+\caption{{[Calculated]} Clock rates and exterior length for two amplitudes.}
+\end{table}
+
+These are data on a single outgoing front. A persistent shell would
+also require matter evolution, support stresses and consistent data on
+intersecting rays. No static solution is presumed.
+
+\newpage
+\section{What material would supply the two inputs?}
+In a local frame at fixed radius let $\rho$ denote energy per volume,
+$p_r$ radial pressure and $j$ outward energy flux divided by the speed
+of light $c$. Write $\mathcal U$ for one unit of energy density and $L$
+for one unit of length. We propose the identifications
+\begin{equation}\label{source}
+ \underbrace{D=(\rho-p_r)/2=\mathcal U S,\qquad
+ N=\rho+p_r-2j=2\mathcal U F E}_{\text{[Assumed] radial stress map}} .
+\end{equation}
+The outward null direction is the unit time vector plus the outward
+unit radial vector, or $\sqrt F\,\partial_r/L$ along this front.
+This explains the factor $F$ in the derivative cost. An outward photon
+has $p_r=j=\rho$, giving $N=0$. Reverse its direction and $N=4\rho$.
+The direction of motion matters even at fixed energy.
+
+\paragraph{Comparison with general relativity.}
+For a twist-free shear-free null congruence, the expansion
+$\theta=2r'/r$ obeys $\theta'=-\theta^2/2-R_{\lambda\lambda}$ with
+affine derivatives~\cite{ray}. Einstein's equation then gives
+$r''/r=-4\pi G T_{\lambda\lambda}/c^4$.
+In physical length units the proposed map gives
+$T_{\lambda\lambda}=ZP_{\lambda\lambda}$, $Z=\mathcal U L^2$.
+Agreement for a nonzero slope requires
+\[
+ 4\pi G Z=c^4 .
+\]
+Thus the dimensionless two alone gives no numerical Newton constant.
+Using gravitational observations to set $Z$ would preclude an independent
+prediction of this normalization.
+
+\paragraph{A test before gravity.}
+Take cold uniform matter at rest with number density $n$ and energy
+density $\rho(n)$. Varying the volume at fixed atom count gives
+$p=n\rho'(n)-\rho$. For atoms of mass $M$ with a leading pair coupling
+$g$, write $m=Mc^2$. Then
+\[
+ \rho=mn+gn^2/2,\quad p=gn^2/2,\quad D=mn/2,\quad N=mn+gn^2 .
+\]
+The interaction cancels from $D$ and contributes twice its energy density
+to $N$. This supplies the two targets without referring to the clock data.
+
+Now prescribe flat spacetime, omit spatial gradients and put
+$P=|\dot h|^2-\dot s^2$. Equation~\eqref{mat} reduces to
+$\ddot h=(P-s)h$. In this homogeneous state~\eqref{source} gives
+$p/\mathcal U=P/2-S$. Differentiating $s^2=1+|h|^2$ twice yields
+\[
+ \ddot s=2s\,p/\mathcal U+S^2 .
+\]
+A constant positive $S$ forces negative pressure. The sign of $g$ thus
+tests a specific identification of the material field with an actual gas.
+
+\newpage
+\section{Where the positive pressure contribution comes from}
+Fix two nuclei a distance $R$ apart. In a finite configuration model let
+$f$ be a normalized electronic amplitude, with spin-independent charge
+energy $W_c$ and nonnegative hopping weights $c_{xy}$. Take
+\[
+ B(f)=W_c(|f|^2)+\sum_{x\sim y}c_{xy}|f(x)-f(y)|^2 .
+\]
+Parallel electron spins require odd spatial parity under electron exchange.
+If $f$ is an odd minimizer and $|f|$ is admissible in the even sector,
+the latter has identical configuration probabilities. For the triplet and
+singlet minimum energies $V_t,V_s$ relative to the same separated atoms,
+\[
+ V_t-V_s\ \ge B(f)-B(|f|)
+ =2\sum_{x\sim y}c_{xy}\left(|f(x)||f(y)|-
+ \operatorname{Re}(\overline{f(x)}f(y))\right)\ge0 .
+\]
+This compares entire energies. An individual crossed Coulomb integral
+enters a determinant with a minus sign. A truncated orbital space may
+exclude $|f|$, which limits the finite argument.
+
+\paragraph{From electrons to atoms.}
+Two whole hydrogen atoms in the same polarized state can scatter in an
+$s$ wave. Put $C=(V_t+V_s)/2$, $X=(V_t-V_s)/2$ and vary the gap at
+fixed midpoint via $V_\eta=C+\eta X$. Here $X$ denotes a scalar half-gap.
+The physical triplet has $\eta=1$. In this section $a$ is the scattering
+length. With $b=M/\hbar^2$ use a fixed inner zero of the radial wave and
+normalize it to $u=R-a$ beyond a finite range. Then
+\[
+ u''=bV_\eta u,\qquad
+ (uu'-u^2/R)'=(u'-u/R)^2+bV_\eta u^2 .
+\]
+Integration including the free tail gives $a=K+I_C+\eta I_X$, where
+$K=\int (u'-u/R)^2dR$ and $I_Y=b\int Yu^2dR$. All terms use the same wave.
+
+Adopt the leading dilute condensate coupling $g=4\pi\hbar^2a/M$
+\cite{gas}. In volume $\mathcal V$, each of $k(k-1)/2$ pairs contributes
+$g/\mathcal V$ to the energy. The negative volume derivative gives
+$p=gn^2/2$ in the bulk limit. Along a differentiable scattering branch
+put $z=\partial_\eta u$. Subtraction gives
+$(uz'-u'z)'=bXu^2$. The inner boundary contributes zero and the outer
+one gives $\partial_\eta a$. Thus for $X\ge0$,
+\[
+ \boxed{\left.\partial_\eta p\right|_1
+ =2\pi n^2\int X(R)u_1(R)^2\,dR\ge0.}
+\]
+Strict positivity requires overlap on a set of positive measure.
+This is a local response. Removing the entire gap changes the wave and
+may cross a resonance. The sign of the total still requires calculation.
+
+\newpage
+\section{A numerical test with polarized hydrogen}
+[Assumed] For the electronic curves we use the fixed-nuclei Coulomb
+Hamiltonian in atomic units,
+\[
+ H_R=\sum_{i=1}^2\left(-\tfrac12\nabla_i^2-1/r_{iA}-1/r_{iB}\right)
+       +1/r_{12}+1/R .
+\]
+Its continuum identification with the finite model remains open.
+One calculation diagonalizes both spin sectors in three orbital bases,
+subtracts the two atoms in the full basis and continues the potential
+with a dispersion tail. Another interpolates the electronic data in
+Table VII of Ref.~\cite{curves}. In Hartree, divide the tabulated mean
+in Rydberg by two and the difference by four to obtain $C$ and $X$.
+Both routes integrate the radial equation independently of gravity.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\hline
+Input & $a/a_0$ & $a$ (nm) & $p$ ($10^{-8}$ Pa) \\
+\hline
+aug-cc-pVDZ & 2.8052 & 0.14844 & 14.28 \\
+aug-cc-pVTZ & 2.0299 & 0.10742 & 10.33 \\
+aug-cc-pVQZ & 1.7593 & 0.09310 & 8.96 \\
+Table VII & 1.3281 & 0.07028 & 6.76 \\
+Prior value & 1.2245 & 0.06480 & 6.23 \\
+\hline
+\end{tabular}
+\caption{{[Calculated]} Scattering lengths and leading pressures. The last
+row uses a previously known theoretical length~\cite{prior} for comparison.}
+\end{table}
+
+We use $a_0$ for the Bohr radius and the spectroscopically inferred
+peak density $n=4.8\times10^{21}\,\mathrm{m}^{-3}$~\cite{density}
+as an illustrative input. The pressures are estimates. The density
+enters quadratically. No pressure observation was used to fit the curves.
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\hline
+Term & Length ($a_0$) & Pressure ($10^{-7}$ Pa) \\
+\hline
+Relative motion & $+5.87715$ & $+2.99191$ \\
+Midpoint & $-10.25103$ & $-5.21854$ \\
+Half-gap & $+5.70200$ & $+2.90274$ \\
+Total & $+1.32811$ & $+0.67611$ \\
+\hline
+\end{tabular}
+\caption{{[Calculated]} The three terms for the Table VII triplet wave.}
+\end{table}
+
+The positive response exceeds the net pressure. Attraction cancels much
+of the positive contribution from relative motion and the half-gap.
+All rows give a positive total, yet even the tabulated result exceeds the
+prior value. The largest orbital calculation is further away. Basis size,
+interpolation and neglected corrections preclude a precision prediction.
+The treatment omits finite temperature, trap gradients, higher density
+terms and nonadiabatic effects.
+
+The sign already excludes the proposed homogeneous constant-store field
+for this gas under the stated approximations. Changing the scale
+$\mathcal U>0$ cannot repair the disagreement.
+
+\newpage
+\section{What a revised material law must explain}
+For a homogeneous circular state let $y=|h|^2>0$ and $\omega$ be its
+angular speed. Retain kinetic energy $y\omega^2/2$, postulate a phase
+charge $q=y\omega=mn/\mathcal U$ and put $\lambda=g\mathcal U/m^2$.
+If the leading gas law is imposed exactly on the populated interval,
+its energy and pressure in material units demand
+\[
+ y\omega^2/2+V=q+\lambda q^2/2,\qquad
+ y\omega^2/2-V=\lambda q^2/2.
+\]
+Adding and subtracting gives $\omega=1+\lambda q$,
+$y=q/(1+\lambda q)$ and $V(y)=y/[2(1-\lambda y)]$. The fixed-charge
+minimum for $1-\lambda y>0$ follows from
+\[
+ \frac{q^2}{2y}+V-q-\frac{\lambda q^2}{2}
+ =\frac{[q(1-\lambda y)-y]^2}{2y(1-\lambda y)}.
+\]
+There is a correction even for a free gas. With $S=\sqrt{1+y}-1$,
+\[
+ V-S=\frac{S^2}{2}+\frac{\lambda y^2}{2(1-\lambda y)} .
+\]
+Adding the pair term alone would leave the negative pressure of the
+original model. The reconstruction uses the given equation of state.
+It cannot justify extrapolation to the pole or determine the normalization.
+Replacing $S$ also changes the dynamics underlying the clock calculation.
+
+A decisive experiment would determine the material state, stresses and
+units independently, then compare the rates of the same two clocks for
+two source preparations. The model must predict the surface work and
+the motion of the matter as well as its bulk pressure. Recovering a
+profile from the clock readings would solve the inverse problem and
+leave this test undone.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ray} S. Kar and S. SenGupta,
+\href{https://arxiv.org/abs/gr-qc/0611123}{The Raychaudhuri equations: a brief review},
+gr-qc/0611123.
+\bibitem{gas} F. Dalfovo et al.,
+\href{https://arxiv.org/abs/cond-mat/9806038}{Theory of Bose-Einstein condensation in trapped gases},
+cond-mat/9806038.
+\bibitem{curves} H. Olivares-Pil\'on and A. V. Turbiner,
+\href{https://arxiv.org/abs/1705.03608}{$\mathrm{H}_2^+$, HeH and $\mathrm{H}_2$: approximating potential curves, calculating rovibrational states},
+arXiv:1705.03608, Table VII and Eq.~(61).
+\bibitem{prior} D. Kleppner et al.,
+\href{https://arxiv.org/abs/physics/9812038}{Bose-Einstein Condensation of Atomic Hydrogen},
+physics/9812038, Table I.
+\bibitem{density} D. G. Fried et al.,
+\href{https://arxiv.org/abs/physics/9809017}{Bose-Einstein Condensation of Atomic Hydrogen},
+physics/9809017, p.~3.
+\end{thebibliography}
+\end{document}

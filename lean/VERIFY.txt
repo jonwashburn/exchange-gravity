@@ -1,0 +1,926 @@
+Gravity from Exchange v0.1
+2026-12-29T19:01:35.064106+00:00
+Lean 4.27.0-rc1 (2fcce7258eeb6e324366bc25f9058293b04b7547)
+Mathlib d7ea5678e6d426e87e9b4a65a48143c4874dc501
+Public.sha256 388757b492273ccacfe3dfb1adfa36644141373af9113db283719eec72a4133e
+Dependencies.sha256 0a21ca1112160c1320e3ce1580185d9716ce55adc6faadcfe34d0fdcbf4014ae
+lake build Gravity
+57 local modules built from source with cached Mathlib dependencies.
+lake env lean -DwarningAsError=true Audit.lean
+99 theorem signatures and axiom reports follow. The axioms used are a subset of propext, Classical.choice and Quot.sound.
+Audit output SHA-256 a770e85b65513e7e776bbcdd0a23076059cb1f5d99f65524d68167c9a8a61af8
+
+structure ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw
+  (c : ℝ → ℝ → ℝ → ExchangePhysics.ClockGravity.SignalGeometry.Oriented) : Prop
+number of parameters: 1
+fields:
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.radial : ∀ (r S t : ℝ),
+      0 < r → 0 < S → HasDerivAt (fun x => (c x S t).k) (c r S t).kr r
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.loadK : ∀ (r S t : ℝ),
+      0 < r → 0 < S → HasDerivAt (fun x => (c r x t).k) (c r S t).ks S
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.loadW : ∀ (r S t : ℝ),
+      0 < r → 0 < S → HasDerivAt (fun x => (c r x t).W) (c r S t).ws S
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.radialArea : ∀ (r S t : ℝ),
+      0 < r → 0 < S → HasDerivAt (fun x => (c x S t).W) (c r S t).wr r
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.phaseK : ∀ (r S t : ℝ),
+      0 < r → 0 < S → HasDerivAt (fun x => (c r S x).k) (c r S t).kt t
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.phaseW : ∀ (r S t : ℝ),
+      0 < r → 0 < S → HasDerivAt (fun x => (c r S x).W) (c r S t).wt t
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.emptyK : ∀ (r t : ℝ),
+      0 < r → ContinuousAt (fun x => (c r x t).k) 0 ∧ (c r 0 t).k = (c r 0 0).k
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.emptyW : ∀ (r t : ℝ),
+      0 < r → ContinuousAt (fun x => (c r x t).W) 0 ∧ (c r 0 t).W = (c r 0 0).W
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.access : ∀ (r f t : ℝ),
+      0 < r →
+        0 < f →
+          (c r (ExchangePhysics.ClockGravity.stored (ExchangePhysics.ClockGravity.SignalGeometry.hand f)) t).tested r f
+constructor:
+  ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw.mk
+    {c : ℝ → ℝ → ℝ → ExchangePhysics.ClockGravity.SignalGeometry.Oriented}
+    (radial : ∀ (r S t : ℝ), 0 < r → 0 < S → HasDerivAt (fun x => (c x S t).k) (c r S t).kr r)
+    (loadK : ∀ (r S t : ℝ), 0 < r → 0 < S → HasDerivAt (fun x => (c r x t).k) (c r S t).ks S)
+    (loadW : ∀ (r S t : ℝ), 0 < r → 0 < S → HasDerivAt (fun x => (c r x t).W) (c r S t).ws S)
+    (radialArea : ∀ (r S t : ℝ), 0 < r → 0 < S → HasDerivAt (fun x => (c x S t).W) (c r S t).wr r)
+    (phaseK : ∀ (r S t : ℝ), 0 < r → 0 < S → HasDerivAt (fun x => (c r S x).k) (c r S t).kt t)
+    (phaseW : ∀ (r S t : ℝ), 0 < r → 0 < S → HasDerivAt (fun x => (c r S x).W) (c r S t).wt t)
+    (emptyK : ∀ (r t : ℝ), 0 < r → ContinuousAt (fun x => (c r x t).k) 0 ∧ (c r 0 t).k = (c r 0 0).k)
+    (emptyW : ∀ (r t : ℝ), 0 < r → ContinuousAt (fun x => (c r x t).W) 0 ∧ (c r 0 t).W = (c r 0 0).W)
+    (access :
+      ∀ (r f t : ℝ),
+        0 < r →
+          0 < f →
+            (c r (ExchangePhysics.ClockGravity.stored (ExchangePhysics.ClockGravity.SignalGeometry.hand f)) t).tested r
+              f) :
+    ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw c
+def ExchangePhysics.ClockGravity.Projection.Candidate : ExchangePhysics.ClockGravity.CrossingData →
+  ExchangePhysics.ClockGravity.Label → Prop :=
+fun d x =>
+  ExchangePhysics.ClockGravity.fullRegion 2 d x ∧
+    ExchangePhysics.ClockGravity.directSide (d.r x) 2 (ExchangePhysics.ClockGravity.alongU d.r x)
+          (ExchangePhysics.ClockGravity.alongU (ExchangePhysics.ClockGravity.alongU d.r) x)
+          (ExchangePhysics.ClockGravity.alongU d.l x) (d.h x) (ExchangePhysics.ClockGravity.alongU d.h x) =
+        0 ∧
+      ExchangePhysics.ClockGravity.directSide (d.r x) 2 (ExchangePhysics.ClockGravity.alongV d.r x)
+          (ExchangePhysics.ClockGravity.alongV (ExchangePhysics.ClockGravity.alongV d.r) x)
+          (ExchangePhysics.ClockGravity.alongV d.l x) (d.h x) (ExchangePhysics.ClockGravity.alongV d.h x) =
+        0
+ExchangePhysics.ClockGravity.Projection.width_price (x y : ExchangePhysics.ClockGravity.Dial) (r : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.readWidth x y r =
+    r * (1 + ExchangePhysics.price (ExchangePhysics.ClockGravity.wholeStep x y))
+'ExchangePhysics.ClockGravity.Projection.width_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.rest_read (F : ℝ → ExchangePhysics.ClockGravity.Dial → ℝ)
+  (pair : ∀ (s : ℝ) (v : ExchangePhysics.ClockGravity.Dial), F s v + F s (-v) = F (s + s) 0)
+  (unit : ∀ (s : ℝ), F s 0 = s) (even : ∀ (s : ℝ) (v : ExchangePhysics.ClockGravity.Dial), F s v = F s (-v)) (s : ℝ)
+  (v : ExchangePhysics.ClockGravity.Dial) : F s v = s
+'ExchangePhysics.ClockGravity.Projection.rest_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.cost_limit (h a : ExchangePhysics.ClockGravity.Dial)
+  (p : ℝ → ExchangePhysics.ClockGravity.Dial) (hp : Filter.Tendsto p (nhdsWithin 0 {0}ᶜ) (nhds a)) :
+  Filter.Tendsto (fun e => (e ^ 2)⁻¹ * ExchangePhysics.price (ExchangePhysics.ClockGravity.wholeStep h (h + e • p e)))
+    (nhdsWithin 0 {0}ᶜ) (nhds (ExchangePhysics.ClockGravity.rateCost h a))
+'ExchangePhysics.ClockGravity.Projection.cost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.balance_iff {η r A : ℝ} {h a : ExchangePhysics.ClockGravity.Dial}
+  {p m : ℝ → ExchangePhysics.ClockGravity.Dial} {u v : ℝ → ℝ} (hp : Filter.Tendsto p (nhdsWithin 0 {0}ᶜ) (nhds a))
+  (hm : Filter.Tendsto m (nhdsWithin 0 {0}ᶜ) (nhds (-a))) (hu : Filter.Tendsto u (nhdsWithin 0 {0}ᶜ) (nhds r))
+  (hv : Filter.Tendsto v (nhdsWithin 0 {0}ᶜ) (nhds r))
+  (ha : Filter.Tendsto (fun e => (u e + v e - 2 * r) / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds A)) :
+  ExchangePhysics.ClockGravity.Projection.Balance η h r p m u v ↔
+    ExchangePhysics.ClockGravity.directSide r (2 * η) 0 A 0 h a = 0
+'ExchangePhysics.ClockGravity.Projection.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.select {c : ℝ → ℝ → ℝ → ExchangePhysics.ClockGravity.SignalGeometry.Oriented}
+  (w : ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw c) {r S : ℝ} (hr : 0 < r) (hs : 0 < S) (t : ℝ)
+  (flat : ExchangePhysics.ClockGravity.SignalGeometry.meetStep r 4 (-1) 1 (c r 0 0).W = 0) {R A : ℝ} (hR : 0 < R)
+  {h a : ExchangePhysics.ClockGravity.Dial} (live : 0 < ExchangePhysics.ClockGravity.rateCost h a)
+  {p m : ℝ → ExchangePhysics.ClockGravity.Dial} {u v : ℝ → ℝ} (hp : Filter.Tendsto p (nhdsWithin 0 {0}ᶜ) (nhds a))
+  (hm : Filter.Tendsto m (nhdsWithin 0 {0}ᶜ) (nhds (-a))) (hu : Filter.Tendsto u (nhdsWithin 0 {0}ᶜ) (nhds R))
+  (hv : Filter.Tendsto v (nhdsWithin 0 {0}ᶜ) (nhds R))
+  (ha : Filter.Tendsto (fun e => (u e + v e - 2 * R) / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds A))
+  (b : ExchangePhysics.ClockGravity.Projection.Balance 1 h R p m u v)
+  (side : ExchangePhysics.ClockGravity.directSide R (c 1 0 0).k 0 A 0 h a = 0) :
+  (c r S t).k = 2 ∧ (c r S t).W = 2 * S - 1 / r ^ 2
+'ExchangePhysics.ClockGravity.Projection.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.reads (r f : ℝ) :
+  ExchangePhysics.ClockGravity.directSide r 2 0 (-2 * r) 0 (ExchangePhysics.ClockGravity.SignalGeometry.hand f)
+        (ExchangePhysics.ClockGravity.SignalGeometry.row f 1 1) =
+      0 ∧
+    ExchangePhysics.ClockGravity.directSide r 2 0 (-5 * r) 0 (ExchangePhysics.ClockGravity.SignalGeometry.hand f)
+        (ExchangePhysics.ClockGravity.SignalGeometry.row f 1 2) =
+      0
+'ExchangePhysics.ClockGravity.Projection.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.no_exact_block {c x y : ℝ} (h : 1 < c) (one : c * x = 1)
+  (two : c * (y + 1) = 2 * x) : (2 * c ^ 2 - 1) * y ≠ 1
+'ExchangePhysics.ClockGravity.Projection.no_exact_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.normalization
+  {T : ExchangePhysics.ClockGravity.Dial → ExchangePhysics.ClockGravity.Dial → ℝ} {Z G c : ℝ}
+  (mat : ExchangePhysics.ClockGravity.Projection.StressMap T Z) {h a : ExchangePhysics.ClockGravity.Dial}
+  (live : 0 < ExchangePhysics.ClockGravity.rateCost h a)
+  (gr : 8 * Real.pi * G * T h a = c ^ 4 * (2 * ExchangePhysics.ClockGravity.tangentPrice h a a)) :
+  4 * Real.pi * G * Z = c ^ 4
+'ExchangePhysics.ClockGravity.Projection.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.chord (r s : ℝ) (x y : ExchangePhysics.ClockGravity.Dial) :
+  ExchangePhysics.ClockGravity.Projection.link 2 r s x y =
+    ExchangePhysics.ClockGravity.Projection.interval
+      (ExchangePhysics.ClockGravity.Projection.loaded s y - ExchangePhysics.ClockGravity.Projection.loaded r x)
+'ExchangePhysics.ClockGravity.Projection.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.spectator_iff (k : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.Spectator k ↔ k = 2
+'ExchangePhysics.ClockGravity.Projection.spectator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure ExchangePhysics.ClockGravity.Projection.RadiusRay (k a R : ℝ) (O α B : ℝ → ℝ)
+  (h b : ℝ → ExchangePhysics.ClockGravity.Dial) : Prop
+number of parameters: 8
+fields:
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.pos : ∀ r ∈ Set.uIcc a R, 0 < r
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.lapse : ∀ r ∈ Set.uIcc a R, 0 < O r
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.material : ∀ r ∈ Set.uIcc a R, HasDerivAt h (b r) r
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.slope : ∀ r ∈ Set.uIcc a R, HasDerivAt O (B r) r
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.side : ∀ r ∈ Set.uIcc a R,
+      ExchangePhysics.ClockGravity.directSide r k 1 0 (B r / O r) (h r) (b r) = 0
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.mixed : ∀ r ∈ Set.uIcc a R,
+      HasDerivAt α (ExchangePhysics.ClockGravity.areaStep r (O r) k (α r) 1 (h r)) r
+constructor:
+  ExchangePhysics.ClockGravity.Projection.RadiusRay.mk {k a R : ℝ} {O α B : ℝ → ℝ}
+    {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (pos : ∀ r ∈ Set.uIcc a R, 0 < r)
+    (lapse : ∀ r ∈ Set.uIcc a R, 0 < O r) (material : ∀ r ∈ Set.uIcc a R, HasDerivAt h (b r) r)
+    (slope : ∀ r ∈ Set.uIcc a R, HasDerivAt O (B r) r)
+    (side : ∀ r ∈ Set.uIcc a R, ExchangePhysics.ClockGravity.directSide r k 1 0 (B r / O r) (h r) (b r) = 0)
+    (mixed : ∀ r ∈ Set.uIcc a R, HasDerivAt α (ExchangePhysics.ClockGravity.areaStep r (O r) k (α r) 1 (h r)) r) :
+    ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α B h b
+ExchangePhysics.ClockGravity.Projection.log_slope {k a R : ℝ} {O α B : ℝ → ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (law : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (ray : ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α B h b) {r : ℝ} (hr : r ∈ Set.uIcc a R) :
+  B r / O r = ExchangePhysics.ClockGravity.Projection.rayPrice h b r
+'ExchangePhysics.ClockGravity.Projection.log_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.ray_weight {k a R : ℝ} {O α B : ℝ → ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (law : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (ray : ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α B h b)
+  (hi : IntervalIntegrable (ExchangePhysics.ClockGravity.Projection.rayPrice h b) MeasureTheory.volume a R) :
+  O a / O R = Real.exp (-∫ (r : ℝ) in a..R, ExchangePhysics.ClockGravity.Projection.rayPrice h b r)
+'ExchangePhysics.ClockGravity.Projection.ray_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.weighted_length {k a R : ℝ} {O α B : ℝ → ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (law : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (ray : ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α B h b)
+  (hi : IntervalIntegrable (ExchangePhysics.ClockGravity.Projection.layer O h b) MeasureTheory.volume a R) :
+  O R * ExchangePhysics.ClockGravity.mLength R (O R) (α R) 1 -
+      O a * ExchangePhysics.ClockGravity.mLength a (O a) (α a) 1 =
+    ∫ (r : ℝ) in a..R, ExchangePhysics.ClockGravity.Projection.layer O h b r
+'ExchangePhysics.ClockGravity.Projection.weighted_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.tick_geometry (o p : ℝ) (ho : 0 < o) :
+  ExchangePhysics.ClockGravity.Projection.tickSq o p = (o / 2) ^ 2 * ExchangePhysics.ClockGravity.openRun o p 1
+'ExchangePhysics.ClockGravity.Projection.tick_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.shell_clocks {k a R : ℝ} {O α B : ℝ → ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (law : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (ray : ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α B h b)
+  (inner : ExchangePhysics.ClockGravity.openRun (O a) (α a) 1 = 1)
+  (hi : IntervalIntegrable (ExchangePhysics.ClockGravity.Projection.rayPrice h b) MeasureTheory.volume a R)
+  (hj : IntervalIntegrable (ExchangePhysics.ClockGravity.Projection.layer O h b) MeasureTheory.volume a R)
+  (outer : 0 < ExchangePhysics.ClockGravity.openRun (O R) (α R) 1) :
+  have μ := (∫ (r : ℝ) in a..R, ExchangePhysics.ClockGravity.Projection.layer O h b r) / O R;
+  ExchangePhysics.ClockGravity.mLength R (O R) (α R) 1 = μ ∧
+    ExchangePhysics.ClockGravity.Projection.tickSq (O a) (α a) /
+        ExchangePhysics.ClockGravity.Projection.tickSq (O R) (α R) =
+      Real.exp (-∫ (r : ℝ) in a..R, ExchangePhysics.ClockGravity.Projection.rayPrice h b r) ^ 2 / (1 - μ / R)
+'ExchangePhysics.ClockGravity.Projection.shell_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.inner_clock {k a R : ℝ} {O α B : ℝ → ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (law : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (ray : ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α B h b)
+  (inner : ExchangePhysics.ClockGravity.openRun (O a) (α a) 1 = 1) (norm : O R = 2)
+  (hi : IntervalIntegrable (ExchangePhysics.ClockGravity.Projection.rayPrice h b) MeasureTheory.volume a R) :
+  √(ExchangePhysics.ClockGravity.Projection.tickSq (O a) (α a)) =
+    Real.exp (-∫ (r : ℝ) in a..R, ExchangePhysics.ClockGravity.Projection.rayPrice h b r)
+'ExchangePhysics.ClockGravity.Projection.inner_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure ExchangePhysics.ClockGravity.Projection.Refinement (d : ℝ → ExchangePhysics.ClockGravity.Projection.WorkCell)
+  (k r S O z W : ℝ) : Prop
+number of parameters: 7
+fields:
+  ExchangePhysics.ClockGravity.Projection.Refinement.pos : 0 < O
+  ExchangePhysics.ClockGravity.Projection.Refinement.weight : Filter.Tendsto (fun e => (d e).s) (nhdsWithin 0 {0}ᶜ)
+      (nhds (2 * O * z))
+  ExchangePhysics.ClockGravity.Projection.Refinement.material : Filter.Tendsto (fun e => (d e).load) (nhdsWithin 0 {0}ᶜ)
+      (nhds (r ^ 2 * S))
+  ExchangePhysics.ClockGravity.Projection.Refinement.geometry : Filter.Tendsto (fun e => (d e).jump / e ^ 2)
+      (nhdsWithin 0 {0}ᶜ) (nhds (2 * O * r ^ 2 * W))
+  ExchangePhysics.ClockGravity.Projection.Refinement.work : Filter.Tendsto (fun e => (d e).residual k e / e ^ 2)
+      (nhdsWithin 0 {0}ᶜ) (nhds 0)
+constructor:
+  ExchangePhysics.ClockGravity.Projection.Refinement.mk {d : ℝ → ExchangePhysics.ClockGravity.Projection.WorkCell}
+    {k r S O z W : ℝ} (pos : 0 < O) (weight : Filter.Tendsto (fun e => (d e).s) (nhdsWithin 0 {0}ᶜ) (nhds (2 * O * z)))
+    (material : Filter.Tendsto (fun e => (d e).load) (nhdsWithin 0 {0}ᶜ) (nhds (r ^ 2 * S)))
+    (geometry : Filter.Tendsto (fun e => (d e).jump / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds (2 * O * r ^ 2 * W)))
+    (work : Filter.Tendsto (fun e => (d e).residual k e / e ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds 0)) :
+    ExchangePhysics.ClockGravity.Projection.Refinement d k r S O z W
+ExchangePhysics.ClockGravity.Projection.jump_conversion {r : ℝ} (hr : 0 < r) (O α β W : ℝ) :
+  4 * (2 * α * β + 2 * r * ExchangePhysics.ClockGravity.SignalGeometry.meetStep r O α β W) = 2 * O * r ^ 2 * W
+'ExchangePhysics.ClockGravity.Projection.jump_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.work_limit {d : ℝ → ExchangePhysics.ClockGravity.Projection.WorkCell}
+  {k r S O z W : ℝ} (f : ExchangePhysics.ClockGravity.Projection.Refinement d k r S O z W) :
+  r ^ 2 * W = z * (k * (r ^ 2 * S) - 1)
+'ExchangePhysics.ClockGravity.Projection.work_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.select_from_work
+  {c : ℝ → ℝ → ℝ → ExchangePhysics.ClockGravity.SignalGeometry.Oriented} {k r S O P z t : ℝ}
+  {d blank : ℝ → ExchangePhysics.ClockGravity.Projection.WorkCell}
+  (inv : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (phase : ExchangePhysics.ClockGravity.SignalGeometry.PhaseLaw c) (hr : 0 < r) (hs : 0 < S)
+  (flat : ExchangePhysics.ClockGravity.SignalGeometry.meetStep r 4 (-1) 1 (c r 0 0).W = 0)
+  (empty : ExchangePhysics.ClockGravity.Projection.Refinement blank k r 0 P z (c r 0 0).W)
+  (live : ExchangePhysics.ClockGravity.Projection.Refinement d k r S O z (c r S t).W) :
+  z = 1 ∧ (c 1 0 0).k = 2 ∧ ∀ (R T u : ℝ), 0 < R → 0 < T → (c R T u).k = 2
+'ExchangePhysics.ClockGravity.Projection.select_from_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.recover_prices {r O α B : ℝ} {h b : ExchangePhysics.ClockGravity.Dial}
+  (hr : 0 < r) (ho : 0 < O) (hf : 0 < ExchangePhysics.ClockGravity.openRun O α 1)
+  (side : ExchangePhysics.ClockGravity.directSide r 2 1 0 (B / O) h b = 0) :
+  have J := ExchangePhysics.ClockGravity.areaStep r O 2 α 1 h;
+  have F := ExchangePhysics.ClockGravity.openRun O α 1;
+  have dF := (-4 * J * O + 4 * α * B) / O ^ 2;
+  have Q := ExchangePhysics.ClockGravity.Projection.tickSq O α;
+  have dQ := -B * α - O * J;
+  ExchangePhysics.ClockGravity.Projection.reverseE r F dF Q dQ = ExchangePhysics.ClockGravity.rateCost h b ∧
+    ExchangePhysics.ClockGravity.Projection.reverseS r F dF Q dQ = ExchangePhysics.ClockGravity.stored h
+'ExchangePhysics.ClockGravity.Projection.recover_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.turn_square (h b : ExchangePhysics.ClockGravity.Dial) :
+  2 * ExchangePhysics.ClockGravity.rateCost h b * ExchangePhysics.ClockGravity.stored h *
+        (ExchangePhysics.ClockGravity.stored h + 2) -
+      ExchangePhysics.ClockGravity.gainSlope h b ^ 2 =
+    ExchangePhysics.ClockGravity.spin h b ^ 2
+'ExchangePhysics.ClockGravity.Projection.turn_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.turn_ambiguity (x v w : ℝ) :
+  ExchangePhysics.ClockGravity.rateCost (x, 0) (v, w) = ExchangePhysics.ClockGravity.rateCost (x, 0) (v, -w) ∧
+    ExchangePhysics.ClockGravity.gainSlope (x, 0) (v, w) = ExchangePhysics.ClockGravity.gainSlope (x, 0) (v, -w) ∧
+      ExchangePhysics.ClockGravity.spin (x, 0) (v, w) = -ExchangePhysics.ClockGravity.spin (x, 0) (v, -w)
+'ExchangePhysics.ClockGravity.Projection.turn_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.stress_scale {G c Z T E : ℝ} (live : 0 < E) (hz : 0 < Z)
+  (stress : T = Z * (2 * E)) (matchG : 4 * Real.pi * G * Z = c ^ 4) : G = c ^ 4 * E / (2 * Real.pi * T)
+'ExchangePhysics.ClockGravity.Projection.stress_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.stress_test {r F dF Q dQ U ρ p j : ℝ} (hr : 0 < r) (hf : 0 < F) (hu : 0 < U)
+  (store : U * ExchangePhysics.ClockGravity.Projection.reverseS r F dF Q dQ = (ρ - p) / 2)
+  (null : 2 * U * F * ExchangePhysics.ClockGravity.Projection.reverseE r F dF Q dQ = ρ + p - 2 * j) :
+  U * ExchangePhysics.ClockGravity.Projection.massSlope r F dF = 2 * r ^ 2 * (ρ - j) ∧
+    U * ExchangePhysics.ClockGravity.Projection.clockExcess r F Q dQ = 2 * r ^ 2 * (p - j) ∧
+      (ρ - j) * ExchangePhysics.ClockGravity.Projection.clockExcess r F Q dQ =
+        (p - j) * ExchangePhysics.ClockGravity.Projection.massSlope r F dF
+'ExchangePhysics.ClockGravity.Projection.stress_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.gradient_budget {h b : ExchangePhysics.ClockGravity.Dial} {U F D N H : ℝ}
+  (hu : 0 < U) (store : D = U * ExchangePhysics.ClockGravity.stored h)
+  (null : N = 2 * U * F * ExchangePhysics.ClockGravity.rateCost h b)
+  (grad : H ^ 2 = F * U ^ 2 * ExchangePhysics.ClockGravity.gainSlope h b ^ 2) :
+  H ^ 2 - 2 * N * D = N * D ^ 2 / U - F * U ^ 2 * ExchangePhysics.ClockGravity.spin h b ^ 2
+'ExchangePhysics.ClockGravity.Projection.gradient_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.scale_bound {U F D N H L G c ω : ℝ} (hu : 0 < U) (hf : 0 < F) (hd : 0 < D)
+  (hn : 0 < N) (hl : 0 < L) (hc : 0 < c) (budget : H ^ 2 - 2 * N * D = N * D ^ 2 / U - F * U ^ 2 * ω ^ 2)
+  (matching : 4 * Real.pi * G * (U * L ^ 2) = c ^ 4) :
+  have g := c ^ 4 * (H ^ 2 - 2 * N * D) / (4 * Real.pi * L ^ 2 * N * D ^ 2);
+  g ≤ G ∧ (g = G ↔ ω = 0)
+'ExchangePhysics.ClockGravity.Projection.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.nonturning_line {U L D N d : ℝ} (hu : 0 < U) (hl : 0 < L) (hd : 0 < D)
+  (hn : 0 < N) (budget : (L * d) ^ 2 - 2 * N * D = N * D ^ 2 / U) :
+  ExchangePhysics.ClockGravity.Projection.gradientRatio D N d = 2 / L ^ 2 + D / (U * L ^ 2)
+'ExchangePhysics.ClockGravity.Projection.nonturning_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.two_gradients {U L G c D N d X Y x : ℝ} (hu : 0 < U) (hl : 0 < L) (hd : 0 < D)
+  (hn : 0 < N) (hx : 0 < X) (hy : 0 < Y) (ne : X ≠ D) (first : (L * d) ^ 2 - 2 * N * D = N * D ^ 2 / U)
+  (second : (L * x) ^ 2 - 2 * Y * X = Y * X ^ 2 / U) (matching : 4 * Real.pi * G * (U * L ^ 2) = c ^ 4) :
+  G =
+    c ^ 4 *
+        (ExchangePhysics.ClockGravity.Projection.gradientRatio X Y x -
+          ExchangePhysics.ClockGravity.Projection.gradientRatio D N d) /
+      (4 * Real.pi * (X - D))
+'ExchangePhysics.ClockGravity.Projection.two_gradients' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.null_units {t : ℝ} (ht : t ≠ 0) (D N d : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.gradientRatio D (t ^ 2 * N) (t * d) =
+    ExchangePhysics.ClockGravity.Projection.gradientRatio D N d
+'ExchangePhysics.ClockGravity.Projection.null_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.highest_ratio {ι : Type} {U L D : ℝ} {N d F ω : ι → ℝ} (hu : 0 < U) (hl : 0 < L)
+  (hd : 0 < D) (hn : ∀ (i : ι), 0 < N i) (hf : ∀ (i : ι), 0 < F i)
+  (budget : ∀ (i : ι), (L * d i) ^ 2 - 2 * N i * D = N i * D ^ 2 / U - F i * U ^ 2 * ω i ^ 2) (access : ∃ i, ω i = 0) :
+  IsGreatest (Set.range fun i => ExchangePhysics.ClockGravity.Projection.gradientRatio D (N i) (d i))
+    (2 / L ^ 2 + D / (U * L ^ 2))
+'ExchangePhysics.ClockGravity.Projection.highest_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.change_scale {G U L c t : ℝ} (ht : 0 < t)
+  (h : 4 * Real.pi * G * (U * L ^ 2) = c ^ 4) : 4 * Real.pi * (t * G) * (U / t * L ^ 2) = c ^ 4
+'ExchangePhysics.ClockGravity.Projection.Scale.change_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.stationary {s P U n x y : ℝ} (hs : 0 ≤ s) (hn : 0 < n)
+  (acc : 0 = P + s * (s + 2) * (P - (1 + s))) (store : U * s = n * x) (pressure : U * (P / 2 - s) = n ^ 2 * y) :
+  2 * (U + n * x) * y + x ^ 2 = 0
+'ExchangePhysics.ClockGravity.Projection.Scale.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.dilute {n x y : ℕ → ℝ} {U M c g : ℝ}
+  (hn : Filter.Tendsto n Filter.atTop (nhds 0)) (hx : Filter.Tendsto x Filter.atTop (nhds (M * c ^ 2 / 2)))
+  (hy : Filter.Tendsto y Filter.atTop (nhds (g / 2))) (law : ∀ (i : ℕ), 2 * (U + n i * x i) * y i + x i ^ 2 = 0) :
+  4 * U * g = -(M * c ^ 2) ^ 2
+'ExchangePhysics.ClockGravity.Projection.Scale.dilute' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.contact_value {U L G M c h g a : ℝ} (hu : 0 < U) (hl : 0 < L) (hm : 0 < M)
+  (normalization : 4 * Real.pi * G * (U * L ^ 2) = c ^ 4) (length : L * M * c = h) (pair : 4 * U * g = -(M * c ^ 2) ^ 2)
+  (contact : g * M = 4 * Real.pi * h ^ 2 * a) : G = -4 * c ^ 2 * a / M
+'ExchangePhysics.ClockGravity.Projection.Scale.contact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.rival {U L G M c h g a b total t : ℝ} (ht : 0 < t) (hu : 0 < U)
+  (hg : 0 < G) (ne : t ≠ 1) (normalization : 4 * Real.pi * G * (U * L ^ 2) = c ^ 4) (length : L * M * c = h)
+  (pair : 4 * U * g = -(M * c ^ 2) ^ 2) (contact : g * M = 4 * Real.pi * h ^ 2 * a) (obs : a + b = total) :
+  0 < U / t ∧
+    0 < t * G ∧
+      t * G ≠ G ∧
+        4 * Real.pi * (t * G) * (U / t * L ^ 2) = c ^ 4 ∧
+          L * M * c = h ∧
+            4 * (U / t) * (t * g) = -(M * c ^ 2) ^ 2 ∧
+              t * g * M = 4 * Real.pi * h ^ 2 * (t * a) ∧ t * a + (b + (1 - t) * a) = total
+'ExchangePhysics.ClockGravity.Projection.Scale.rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.reference_cancels {B ref G signal : ℝ} (hb : B ≠ 0) (hr : ref ≠ 0)
+  (measured_signal : signal = G * B) : ref * signal / (ref * B) = G
+'ExchangePhysics.ClockGravity.Projection.Scale.reference_cancels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Scale.decimal_bounds :
+  6.6742524 / 10 ^ 11 < ExchangePhysics.ClockGravity.Projection.Scale.zurich ∧
+    ExchangePhysics.ClockGravity.Projection.Scale.zurich < 6.6742525 / 10 ^ 11 ∧
+      4.4578 * 10 ^ 34 < ExchangePhysics.ClockGravity.Projection.Scale.lithium ∧
+        ExchangePhysics.ClockGravity.Projection.Scale.lithium < 4.4579 * 10 ^ 34 ∧
+          6.679 * 10 ^ 44 <
+              ExchangePhysics.ClockGravity.Projection.Scale.lithium /
+                ExchangePhysics.ClockGravity.Projection.Scale.zurich ∧
+            ExchangePhysics.ClockGravity.Projection.Scale.lithium /
+                ExchangePhysics.ClockGravity.Projection.Scale.zurich <
+              6.680 * 10 ^ 44
+'ExchangePhysics.ClockGravity.Projection.Scale.decimal_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ExchangePhysics.ClockGravity.Projection.MatterProfile.PhysicalCompletion : (prep : Type) →
+  (prep → ExchangePhysics.ClockGravity.CrossingData) →
+    (prep → ExchangePhysics.ClockGravity.Label → ExchangePhysics.ClockGravity.Projection.MatterProfile.Cell) →
+      (prep → Set ExchangePhysics.ClockGravity.Label) → ℝ → Prop :=
+fun prep state read region U =>
+  0 < U ∧
+    ∀ (p : prep),
+      ∀ x ∈ region p,
+        have d := state p;
+        have u := ExchangePhysics.ClockGravity.alongU d.r x;
+        have v := ExchangePhysics.ClockGravity.alongV d.r x;
+        have w := √(ExchangePhysics.ClockGravity.openRun (Real.exp (d.l x)) u v);
+        have X := u⁻¹ • ExchangePhysics.ClockGravity.alongU d.h x;
+        have Y := v⁻¹ • ExchangePhysics.ClockGravity.alongV d.h x;
+        u < 0 ∧
+          0 < v ∧
+            ExchangePhysics.ClockGravity.Projection.Candidate d x ∧
+              read p x =
+                ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U (d.h x)
+                  (ExchangePhysics.ClockGravity.shortRow (d.h x) (ExchangePhysics.ClockGravity.timeRate w w Y X))
+                  (ExchangePhysics.ClockGravity.shortRow (d.h x) (ExchangePhysics.ClockGravity.spaceRate w w Y X))
+ExchangePhysics.ClockGravity.Projection.MatterProfile.face_origin {h t z : ExchangePhysics.ClockGravity.Dial}
+  {q p y a b : ℝ} (agreement : ExchangePhysics.ClockGravity.PricedFaces h t z q p y a b) (U : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z =
+    { rho := U * ExchangePhysics.ClockGravity.localPrice h t z, flux := U * q, radial := U * p, transverse := U * a }
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.face_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.split (U : ℝ) (h t z : ExchangePhysics.ClockGravity.Dial) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) =
+      U * ExchangePhysics.ClockGravity.stored h ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.A
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) =
+        U * ExchangePhysics.ClockGravity.pairing t t ∧
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.B
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) =
+          U * ExchangePhysics.ClockGravity.pairing z z ∧
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) =
+          U * ExchangePhysics.ClockGravity.pairing (t + z) (t + z)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.projection {U F : ℝ} (hu : 0 < U) (hf : 0 < F)
+  {h t z b : ExchangePhysics.ClockGravity.Dial} (ray : t + z = √F • ExchangePhysics.ClockGravity.shortRow h b) :
+  ExchangePhysics.ClockGravity.stored h =
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) /
+        U ∧
+    ExchangePhysics.ClockGravity.rateCost h b =
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) /
+          (2 * U * F) ∧
+      ExchangePhysics.ClockGravity.stored h + F * ExchangePhysics.ClockGravity.rateCost h b =
+        ((ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z).rho -
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z).flux) /
+          U
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.gradient {h : ℝ → ExchangePhysics.ClockGravity.Dial}
+  {v : ExchangePhysics.ClockGravity.Dial} {s : ℝ} (dh : HasDerivAt h v s) (U : ℝ) :
+  HasDerivAt (fun r => U * ExchangePhysics.ClockGravity.stored (h r))
+    (U * ExchangePhysics.ClockGravity.pairing (h s) (ExchangePhysics.ClockGravity.shortRow (h s) v)) s
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.gradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.gram (h t z : ExchangePhysics.ClockGravity.Dial) :
+  ExchangePhysics.ClockGravity.pairing z z * ExchangePhysics.ClockGravity.pairing h t ^ 2 -
+        2 * ExchangePhysics.ClockGravity.pairing t z * ExchangePhysics.ClockGravity.pairing h t *
+          ExchangePhysics.ClockGravity.pairing h z +
+      ExchangePhysics.ClockGravity.pairing t t * ExchangePhysics.ClockGravity.pairing h z ^ 2 =
+    (ExchangePhysics.ClockGravity.pairing t t * ExchangePhysics.ClockGravity.pairing z z -
+        ExchangePhysics.ClockGravity.pairing t z ^ 2) *
+      ExchangePhysics.ClockGravity.pairing h h
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.calibration_identity {L : ℝ} (hl : 0 < L) (U : ℝ)
+  (h t z : ExchangePhysics.ClockGravity.Dial) :
+  have c := ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z;
+  U * L ^ 2 *
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.quad c
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.dStored U L h t)
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.dStored U L h z) =
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.detM c *
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.D c *
+      (2 * U + ExchangePhysics.ClockGravity.Projection.MatterProfile.D c)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.calibration_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.calibration_line {L U : ℝ} (hl : 0 < L) (hu : 0 < U)
+  (h t z : ExchangePhysics.ClockGravity.Dial)
+  (full :
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.detM
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) ≠
+      0)
+  (live :
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) ≠
+      0) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.reading
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z)
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.dStored U L h t)
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.dStored U L h z) =
+    (2 * U +
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z)) /
+      (U * L ^ 2)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.calibration_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.two_points {d₁ d₂ y₁ y₂ U Z : ℝ} (z : 0 < Z) (d : d₁ ≠ d₂)
+  (a : y₁ = (2 * U + d₁) / Z) (b : y₂ = (2 * U + d₂) / Z) : Z = (d₂ - d₁) / (y₂ - y₁) ∧ U = (Z * y₁ - d₁) / 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.two_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.isotropic {U : ℝ} (hu : 0 < U)
+  (h t z : ExchangePhysics.ClockGravity.Dial)
+  (iso :
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.B
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z) =
+      0)
+  (L : ℝ) : z = 0 ∧ ExchangePhysics.ClockGravity.Projection.MatterProfile.dStored U L h z = 0
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.rows_out (h X Y : ExchangePhysics.ClockGravity.Dial) (u : ℝ) :
+  ExchangePhysics.ClockGravity.shortRow h (ExchangePhysics.ClockGravity.timeRate u u Y X) +
+      ExchangePhysics.ClockGravity.shortRow h (ExchangePhysics.ClockGravity.spaceRate u u Y X) =
+    u • ExchangePhysics.ClockGravity.shortRow h Y
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.rows_out' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.ray_sources {k a R r U : ℝ} {O α C : ℝ → ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (law : ExchangePhysics.ClockGravity.Projection.Spectator k)
+  (ray : ExchangePhysics.ClockGravity.Projection.RadiusRay k a R O α C h b) (hr : r ∈ Set.uIcc a R) (hu : 0 < U)
+  (hf : 0 < ExchangePhysics.ClockGravity.openRun (O r) (α r) 1) {t z : ExchangePhysics.ClockGravity.Dial}
+  (frame :
+    t + z = √(ExchangePhysics.ClockGravity.openRun (O r) (α r) 1) • ExchangePhysics.ClockGravity.shortRow (h r) (b r)) :
+  have c := ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U (h r) t z;
+  HasDerivAt (fun s => ExchangePhysics.ClockGravity.mLength s (O s) (α s) 1) (2 * r ^ 2 * ((c.rho - c.flux) / U)) r ∧
+    C r / O r =
+      r * ExchangePhysics.ClockGravity.Projection.MatterProfile.N c /
+        (U * ExchangePhysics.ClockGravity.openRun (O r) (α r) 1)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.ray_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.packet (w v : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w v) =
+      w * (1 - v ^ 2) / 2 ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w v) =
+        w * (1 - v) ^ 2 ∧
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w v).rho -
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w v).flux =
+        w * (1 - v)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.packet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.opposite_light (w : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w 1) =
+      0 ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (-1)) =
+        0 ∧
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w 1) =
+          0 ∧
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (-1)) =
+          4 * w
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.opposite_light' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.loss {p e binding n γ v : ℝ} :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.hydrogen p e 0 n γ) v) -
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.hydrogen p e binding n γ) v) =
+    n * γ * binding * (1 - v) ^ 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.recoil {m w q : ℝ} (hw : 0 < w) (balance : m = w + q) :
+  (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (-q / w)).flux +
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream q 1).flux =
+      0 ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+              (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (-q / w)) +
+            ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+              (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream q 1) -
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream m 0) =
+        q * m / w ∧
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+              (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (-q / w)) +
+            ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+              (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream q 1) -
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream m 0) =
+        -(q * m / w) / 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.recoil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.tension {U L : ℝ} (hl : 0 < L)
+  (h t z : ExchangePhysics.ClockGravity.Dial) (clock : 0 < ExchangePhysics.ClockGravity.pairing t t)
+  (quiet : ExchangePhysics.ClockGravity.pairing h t = 0) (rest : ExchangePhysics.ClockGravity.pairing t z = 0) :
+  have c := ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z;
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.B c *
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.D c *
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.D c + 2 * U) =
+    U * L ^ 2 * ExchangePhysics.ClockGravity.Projection.MatterProfile.dStored U L h z ^ 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.tension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.rest_jet {s g : ℝ} (hs : 0 < s)
+  (slow : g ^ 2 < 2 * s * (s * (s + 2))) (U : ℝ) :
+  ∃ h t z,
+    ExchangePhysics.ClockGravity.stored h = s ∧
+      ExchangePhysics.ClockGravity.pairing h z = g ∧
+        ExchangePhysics.ClockGravity.pairing h t = 0 ∧
+          0 < ExchangePhysics.ClockGravity.pairing t t ∧
+            ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z =
+              { rho := 2 * U * s, flux := 0, radial := 0, transverse := -U * g ^ 2 / (s * (s + 2)) }
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.rest_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.radial_budget (h b : ExchangePhysics.ClockGravity.Dial) :
+  ExchangePhysics.ClockGravity.gainSlope h b ^ 2 ≤
+    2 * ExchangePhysics.ClockGravity.rateCost h b * ExchangePhysics.ClockGravity.stored h *
+      (ExchangePhysics.ClockGravity.stored h + 2)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.radial_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.tags (xs : List ExchangePhysics.Pair) {den : ℝ} (hd : 0 < den) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.chance xs
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.plus den /
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.chance
+          [ExchangePhysics.ClockGravity.Projection.MatterProfile.plus]
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.minus den =
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.en xs -
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.mom xs ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.chance xs
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.minus den /
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.chance
+          [ExchangePhysics.ClockGravity.Projection.MatterProfile.plus]
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.minus den =
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.en xs +
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.mom xs
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.resolved {w : ℝ} (hw : 0 < w) (p : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (p / w)) =
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.packetD (w - p) (w + p) ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream w (p / w)) =
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.packetN (w - p) (w + p)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.resolved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.grouping {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x y : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream a x) +
+        ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream b y) -
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.stream (a + b) ((a * x + b * y) / (a + b))) =
+    a * b * (x - y) ^ 2 / (a + b)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.grouping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.finite_edge {a R K : ℝ}
+  {h b : ℝ → ExchangePhysics.ClockGravity.Dial} (ar : a ≤ R) (start : ExchangePhysics.ClockGravity.stored (h a) = 0)
+  (hk : 0 ≤ K) (der : ∀ x ∈ Set.Icc a R, HasDerivAt h (b x) x)
+  (bound :
+    ∀ x ∈ Set.Icc a R,
+      2 * ExchangePhysics.ClockGravity.rateCost (h x) (b x) * (ExchangePhysics.ClockGravity.stored (h x) + 2) ≤
+        K ^ 2 * ExchangePhysics.ClockGravity.stored (h x)) :
+  ExchangePhysics.ClockGravity.stored (h R) = 0
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.finite_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.exact_budget (h b : ExchangePhysics.ClockGravity.Dial) :
+  2 * ExchangePhysics.ClockGravity.rateCost h b *
+      (ExchangePhysics.ClockGravity.stored h * (ExchangePhysics.ClockGravity.stored h + 2)) =
+    ExchangePhysics.ClockGravity.gainSlope h b ^ 2 + ExchangePhysics.ClockGravity.spin h b ^ 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.exact_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.prepared {s F : ℝ} (hs : 0 < s) (hf : 0 < F) (d : ℝ) :
+  have f := √(s * (s + 2));
+  have h := (f, 0);
+  have b := ((1 + s) * d / f, √(2 * s / F));
+  ExchangePhysics.ClockGravity.stored h = s ∧
+    ExchangePhysics.ClockGravity.gainSlope h b = d ∧
+      ExchangePhysics.ClockGravity.rateCost h b = s / F + ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s d
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.prepared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.edge_faces {U s g : ℝ} {h t z : ExchangePhysics.ClockGravity.Dial}
+  (hs : 0 < s) (store : ExchangePhysics.ClockGravity.stored h = s)
+  (time : ExchangePhysics.ClockGravity.pairing t t = 2 * s)
+  (space : ExchangePhysics.ClockGravity.pairing z z = g ^ 2 / (s * (s + 2)))
+  (rest : ExchangePhysics.ClockGravity.pairing t z = 0) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.faces U h t z =
+    { rho := 2 * U * s + U * ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s g, flux := 0,
+      radial := U * ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s g,
+      transverse := -U * ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s g }
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.edge_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.edge_system {r m s d E F : ℝ} (hr : 0 < r) (hf : 0 < F)
+  (room : F = 1 - m / r) (prep : E = s / F + ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s d) :
+  2 * r ^ 2 * (s + F * E) + 2 * r * ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s d * m =
+      2 * r ^ 2 * (2 * s + ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s d) ∧
+    2 * r * E = 2 * r * s / F + 2 * r * ExchangePhysics.ClockGravity.Projection.MatterProfile.edge s d
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.edge_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.solve {a R : ℝ} {P Q m I : ℝ → ℝ} (zero : m a = 0)
+  (p : ∀ r ∈ Set.uIcc a R, HasDerivAt I (P r) r) (q : ∀ r ∈ Set.uIcc a R, HasDerivAt m (Q r - P r * m r) r)
+  (hi : IntervalIntegrable (fun r => Real.exp (I r) * Q r) MeasureTheory.volume a R) :
+  m R = (∫ (r : ℝ) in a..R, Real.exp (I r) * Q r) / Real.exp (I R)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.native_circle {s w : ℝ} (hs : 0 < s)
+  (motion : -w ^ 2 = s * (s + 2) * w ^ 2 - (s + 1)) :
+  (s + 1) * w ^ 2 = 1 ∧ s * (s + 2) * w ^ 2 / 2 - s = -s ^ 2 / (2 * (s + 1)) ∧ s * (s + 2) * w ^ 2 / 2 - s < 0
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.native_circle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.gas_sources (m n g : ℝ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+        (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g) =
+      m * n / 2 ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g) =
+        n * (m + g * n) ∧
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g).rho -
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g).flux =
+        m * n + g * n ^ 2 / 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.gas_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.recover_potential {q l y w V : ℝ} (hq : 0 < q)
+  (charge : y * w = q) (rho : y * w ^ 2 / 2 + V = q + l * q ^ 2 / 2) (pressure : y * w ^ 2 / 2 - V = l * q ^ 2 / 2) :
+  w = 1 + l * q ∧ V = q / 2 ∧ 1 - l * y ≠ 0 ∧ V = y / (2 * (1 - l * y))
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.recover_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.modified_circle {q l : ℝ} (hp : 0 < 1 + l * q) :
+  have w := 1 + l * q;
+  have y := q / w;
+  0 < 1 - l * y ∧
+    y * w = q ∧
+      y * w ^ 2 / 2 + ExchangePhysics.ClockGravity.Projection.MatterProfile.potential l y = q + l * q ^ 2 / 2 ∧
+        y * w ^ 2 / 2 - ExchangePhysics.ClockGravity.Projection.MatterProfile.potential l y = l * q ^ 2 / 2 ∧
+          HasDerivAt (ExchangePhysics.ClockGravity.Projection.MatterProfile.potential l) (w ^ 2 / 2) y
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.modified_circle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.wrong_sign {s w U n g : ℝ} (hs : 0 < s) (hu : 0 < U) (hn : 0 < n)
+  (hg : 0 < g) (motion : -w ^ 2 = s * (s + 2) * w ^ 2 - (s + 1)) :
+  U * (s * (s + 2) * w ^ 2 / 2 - s) ≠ (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas 1 n g).radial
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.wrong_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.compression {ρ : ℝ → ℝ} {k v μ : ℝ} (hv : 0 < v)
+  (cost : HasDerivAt ρ μ (k / v)) : HasDerivAt (fun x => x * ρ (k / x)) (ρ (k / v) - k / v * μ) v
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.addition (ρ n μ : ℝ) :
+  have c := { rho := ρ, flux := 0, radial := n * μ - ρ, transverse := n * μ - ρ };
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D c = ρ - n * μ / 2 ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.N c = n * μ
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.addition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.add_gas (m n g : ℝ) :
+  HasDerivAt (fun u => (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m u g).rho) (m + g * n) n ∧
+    n * (m + g * n) - (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g).rho =
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g).radial
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.add_gas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.trap_profile {n n₀ m g V : ℝ} (hg : 0 < g)
+  (eq : m + g * n + V = m + g * n₀) :
+  n = n₀ - V / g ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.D
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g) =
+        m * (n₀ - V / g) / 2 ∧
+      ExchangePhysics.ClockGravity.Projection.MatterProfile.N
+          (ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n g) =
+        (n₀ - V / g) * (m + g * n₀ - V)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.trap_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.homogeneous {s d dd v P : ℝ} (hs : 0 < s) (kin : P = v - d ^ 2)
+  (acc : (1 + s) * dd + d ^ 2 = v + s * (s + 2) * (P - (1 + s))) :
+  dd = 2 * (1 + s) * (P / 2 - s) + s ^ 2 ∧ (dd = 0 → P / 2 - s < 0)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.smooth_edge {u v : ℝ} (hu : u ≠ 0) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.edge (u ^ 2) (2 * u * v) = 2 * v ^ 2 / (u ^ 2 + 2)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.smooth_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.PairCompletion : (prep : Type) →
+  (prep → ExchangePhysics.ClockGravity.CrossingData) →
+    (prep → ExchangePhysics.ClockGravity.Label → ExchangePhysics.ClockGravity.Projection.MatterProfile.Cell) →
+      (prep → Set ExchangePhysics.ClockGravity.Label) →
+        (prep → ExchangePhysics.ClockGravity.Label → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun prep state read region density U m h M a =>
+  0 < a ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.PhysicalCompletion prep state read region U ∧
+      ∀ (p : prep),
+        ∀ x ∈ region p,
+          read p x =
+            ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m (density p x)
+              (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.coeff h M a)
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erase_norm {ι : Type} (f : ι → ℂ) (x : ι) :
+  ‖ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erasePhase f x‖ = ‖f x‖
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erase_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.hop_bound (a b : ℂ) : ‖↑‖a‖ - ↑‖b‖‖ ^ 2 ≤ ‖a - b‖ ^ 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.hop_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erase_bill {ι ε : Type} [Fintype ε] (i j : ε → ι)
+  (c : ε → ℝ) (W : (ι → ℝ) → ℝ) (hc : ∀ (e : ε), 0 ≤ c e) (f : ι → ℂ) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erasePhase f) ≤
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W f
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erase_bill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.opposite_phase (a b c : ℝ) (ha : 0 < a) (hb : b < 0)
+  (hc : 0 < c) : c * (a - b) ^ 2 - c * (|a| - |b|) ^ 2 = 4 * c * a * -b ∧ 0 < 4 * c * a * -b
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.opposite_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.exchange_floor {ι ε : Type} [Fintype ε] [Fintype ι]
+  (i j : ε → ι) (c : ε → ℝ) (W : (ι → ℝ) → ℝ) (hc : ∀ (e : ε), 0 ≤ c e) (swap : ι → ι) (f : ι → ℂ)
+  (unit : ∑ x, ‖f x‖ ^ 2 = 1) (odd : ∀ (x : ι), f (swap x) = -f x) (s : ℝ)
+  (minimum :
+    ∀ (g : ι → ℂ),
+      ∑ x, ‖g x‖ ^ 2 = 1 →
+        (∀ (x : ι), g (swap x) = g x) →
+          s ≤ ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W g) :
+  0 ≤
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W f -
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erasePhase f)) /
+        2 ∧
+    (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W f -
+          ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W
+            (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.erasePhase f)) /
+        2 ≤
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bill i j c W f - s) / 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.exchange_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.determinant (direct crossed : ℝ) :
+  (direct - crossed - crossed + direct) / 2 = direct - crossed
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.determinant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.coincident (a b : ℝ) : a * b - b * a = 0
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.coincident' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.alone {crossed : ℝ} (hx : 0 ≤ crossed) : -crossed ≤ 0
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.alone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.spin_split (t s : ℝ) :
+  (t + s) / 2 + (t - s) / 2 = t ∧ (t + s) / 2 - (t - s) / 2 = s
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.spin_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.running_rate {u v : ℝ → ℝ} {r b w : ℝ}
+  (du : HasDerivAt u (v r) r) (dv : HasDerivAt v (b * w * u r) r) (nv : v r ≠ 0) :
+  HasDerivAt (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.running u v)
+    (b * w * (r - ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.running u v r) ^ 2) r
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.running_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.flux_rate {u v m X : ℝ → ℝ} {r b : ℝ} (hr : r ≠ 0)
+  (du : HasDerivAt u (v r) r) (dv : HasDerivAt v (b * (m r + X r) * u r) r) :
+  HasDerivAt (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.face u v)
+    (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.weight b u v m X r) r
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.flux_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.pair_integral {u v m X : ℝ → ℝ} {a R b : ℝ}
+  (wall : u a = 0) (nonzero : ∀ r ∈ Set.uIcc a R, r ≠ 0) (du : ∀ r ∈ Set.uIcc a R, HasDerivAt u (v r) r)
+  (dv : ∀ r ∈ Set.uIcc a R, HasDerivAt v (b * (m r + X r) * u r) r)
+  (hi :
+    IntervalIntegrable (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.weight b u v m X)
+      MeasureTheory.volume a R) :
+  ∫ (x : ℝ) in a..R, ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.weight b u v m X x =
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.face u v R
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.pair_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.outside {R a : ℝ} (h : R ≠ 0) :
+  (R - a) * 1 - (R - a) ^ 2 / R = a - a ^ 2 / R
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.outside_limit (a : ℝ) :
+  Filter.Tendsto (fun R => a - a ^ 2 / R) Filter.atTop (nhds a)
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.outside_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.exchange_rate {u v z t : ℝ → ℝ} {r b w X : ℝ}
+  (du : HasDerivAt u (v r) r) (dv : HasDerivAt v (b * w * u r) r) (dz : HasDerivAt z (t r) r)
+  (dt : HasDerivAt t (b * (w * z r + X * u r)) r) : HasDerivAt (fun x => u x * t x - v x * z x) (b * X * u r ^ 2) r
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.exchange_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.exchange_integral {u v z t w X : ℝ → ℝ}
+  {a R b da : ℝ} (wall : u a = 0) (fixed : z a = 0) (slope : v R = 1) (norm : t R = 0) (shift : z R = -da)
+  (du : ∀ r ∈ Set.uIcc a R, HasDerivAt u (v r) r) (dv : ∀ r ∈ Set.uIcc a R, HasDerivAt v (b * w r * u r) r)
+  (dz : ∀ r ∈ Set.uIcc a R, HasDerivAt z (t r) r)
+  (dt : ∀ r ∈ Set.uIcc a R, HasDerivAt t (b * (w r * z r + X r * u r)) r)
+  (hi : IntervalIntegrable (fun x => b * X x * u x ^ 2) MeasureTheory.volume a R) :
+  ∫ (x : ℝ) in a..R, b * X x * u x ^ 2 = da
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.exchange_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.gap_sign {a R b : ℝ} {X u : ℝ → ℝ} (hR : a ≤ R)
+  (hb : 0 < b) (hx : ∀ r ∈ Set.Icc a R, 0 ≤ X r) : 0 ≤ ∫ (x : ℝ) in a..R, b * X x * u x ^ 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.gap_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.work {k g V : ℝ} (hv : 0 < V) :
+  HasDerivAt (fun x => k * (k - 1) / 2 * (g / x)) (-(g / 2 * ((k / V) ^ 2 - k / V / V))) V
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.work' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bulk_limit (g n : ℝ) :
+  Filter.Tendsto (fun V => g / 2 * (n ^ 2 - n / V)) Filter.atTop (nhds (g * n ^ 2 / 2))
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.bulk_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.pressure {h M n a : ℝ} (hh : 0 < h) (hm : 0 < M)
+  (hn : 0 < n) : 0 < ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.coeff h M a * n ^ 2 / 2 ↔ 0 < a
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.pressure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.positive_balance {h M n a K mid gap : ℝ} (hh : 0 < h)
+  (hm : 0 < M) (hn : 0 < n) (split : a = K + mid + gap) :
+  0 < ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.coeff h M a * n ^ 2 / 2 ↔ -mid < K + gap
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.positive_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.sources (m h M a n : ℝ) :
+  have c :=
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.gas m n
+      (ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.coeff h M a);
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.D c = m * n / 2 ∧
+    ExchangePhysics.ClockGravity.Projection.MatterProfile.N c -
+          2 * ExchangePhysics.ClockGravity.Projection.MatterProfile.D c =
+        2 * c.radial ∧
+      c.radial = 2 * Real.pi * h ^ 2 * a / M * n ^ 2
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.excess {q l y : ℝ} (hy : 0 < y)
+  (hd : 0 < 1 - l * y) :
+  q ^ 2 / (2 * y) + ExchangePhysics.ClockGravity.Projection.MatterProfile.potential l y - (q + l * q ^ 2 / 2) =
+      (q * (1 - l * y) - y) ^ 2 / (2 * y * (1 - l * y)) ∧
+    0 ≤ (q * (1 - l * y) - y) ^ 2 / (2 * y * (1 - l * y))
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.store_shift {l y s : ℝ} (shape : y = s * (s + 2))
+  (hl : 0 < l) (hy : 0 < y) (hd : 0 < 1 - l * y) :
+  ExchangePhysics.ClockGravity.Projection.MatterProfile.potential l y - s = s ^ 2 / 2 + l * y ^ 2 / (2 * (1 - l * y)) ∧
+    0 < l * y ^ 2 / (2 * (1 - l * y))
+'ExchangePhysics.ClockGravity.Projection.MatterProfile.PairPressure.store_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
