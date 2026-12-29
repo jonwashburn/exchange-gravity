@@ -1,0 +1,21 @@
+[Assumed] static response used directly, unit phase, leading order only
+[Calculated] a in nm 0.07028
+n=5.333333E+20 x=2.90006989E-5 apparent_Z=1.22210451E-16 apparent_G=5.25974393E+48
+n=2.133333E+21 x=5.80013978E-5 apparent_Z=2.44420902E-16 apparent_G=2.62987197E+48
+n=4.800000E+21 x=8.70020967E-5 apparent_Z=3.66631353E-16 apparent_G=1.75324798E+48
+[Calculated] contrast=5.80013978E-5, per-row threshold=3.62508736E-6
+[Calculated] a in nm 0.09310
+n=5.333333E+20 x=4.42166012E-5 apparent_Z=8.01551543E-17 apparent_G=8.01939293E+48
+n=2.133333E+21 x=8.84332024E-5 apparent_Z=1.60310309E-16 apparent_G=4.00969647E+48
+n=4.800000E+21 x=1.32649804E-4 apparent_Z=2.40465463E-16 apparent_G=2.67313098E+48
+[Calculated] contrast=8.84332024E-5, per-row threshold=5.52707515E-6
+[Calculated] a in nm 0.06480
+n=5.333333E+20 x=2.56757622E-5 apparent_Z=1.38036350E-16 apparent_G=4.65671309E+48
+n=2.133333E+21 x=5.13515243E-5 apparent_Z=2.76072700E-16 apparent_G=2.32835654E+48
+n=4.800000E+21 x=7.70272865E-5 apparent_Z=4.14109050E-16 apparent_G=1.55223770E+48
+[Calculated] contrast=5.13515243E-5, per-row threshold=3.20947027E-6
+[Calculated] k = 6.645353420E-42
+[Model input / derived bound] comparison G=6.67430E-11, target Z=9.63090777E+42 N
+[Calculated] largest native ratio increment=3.31201348E-63
+[Calculated] required difference=3.37480376E-189 J m^5
+[Calculated] relative to first free coefficient=1.08340082E-126

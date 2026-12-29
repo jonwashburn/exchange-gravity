@@ -1,0 +1,155 @@
+Gravity from Exchange v0.2
+2026-12-29T20:38:11.909408+00:00
+Lean 4.27.0-rc1 (2fcce7258eeb6e324366bc25f9058293b04b7547)
+Mathlib d7ea5678e6d426e87e9b4a65a48143c4874dc501
+Public.sha256 acc02484bd9783305c77dd2ffed7d7c8eaf7d19bb80b5acefad085dd5671423f
+Dependencies.sha256 0a21ca1112160c1320e3ce1580185d9716ce55adc6faadcfe34d0fdcbf4014ae
+lake build Gravity
+Public modules built from source with cached Mathlib dependencies.
+lake env lean -DwarningAsError=true GasScaleAudit.lean
+22 theorem signatures and axiom reports follow. The axioms used are a subset of propext, Classical.choice and Quot.sound.
+Audit output SHA-256 ddd6612d032e921031d8b115bc0d3e664e27448c054328d2d605d2415b9d6d1e
+
+structure ExchangePhysics.ClockGravity.Projection.Response.Chart (Z q A B C dC : ℝ) : Prop
+number of parameters: 6
+fields:
+  ExchangePhysics.ClockGravity.Projection.Response.Chart.represented : ∃ h v,
+      A = Z * ExchangePhysics.ClockGravity.tangentPrice h v v ∧
+        B = Z * ExchangePhysics.ClockGravity.tangentPrice h v (q • turn h) ∧
+          C = Z * ExchangePhysics.ClockGravity.tangentPrice h (q • turn h) (q • turn h) ∧
+            dC = 2 * Z * q ^ 2 * ExchangePhysics.ClockGravity.pairing h v
+constructor:
+  ExchangePhysics.ClockGravity.Projection.Response.Chart.mk {Z q A B C dC : ℝ}
+    (represented :
+      ∃ h v,
+        A = Z * ExchangePhysics.ClockGravity.tangentPrice h v v ∧
+          B = Z * ExchangePhysics.ClockGravity.tangentPrice h v (q • turn h) ∧
+            C = Z * ExchangePhysics.ClockGravity.tangentPrice h (q • turn h) (q • turn h) ∧
+              dC = 2 * Z * q ^ 2 * ExchangePhysics.ClockGravity.pairing h v) :
+    Chart Z q A B C dC
+def ExchangePhysics.ClockGravity.Projection.Response.ratio : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun A B C dC => dC ^ 2 / (4 * (A * C - B ^ 2))
+ExchangePhysics.ClockGravity.Projection.Response.twist (h : ExchangePhysics.ClockGravity.Dial) (q : ℝ) :
+  ExchangePhysics.ClockGravity.tangentPrice h (q • turn h) (q • turn h) =
+    q ^ 2 * ExchangePhysics.ClockGravity.pairing h h
+'ExchangePhysics.ClockGravity.Projection.Response.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Response.twist_derivative {x y : ℝ → ℝ} {i a b : ℝ} (Z q : ℝ)
+  (hx : HasDerivAt x a i) (hy : HasDerivAt y b i) :
+  HasDerivAt
+    (fun t => Z * ExchangePhysics.ClockGravity.tangentPrice (x t, y t) (q • turn (x t, y t)) (q • turn (x t, y t)))
+    (2 * Z * q ^ 2 * ExchangePhysics.ClockGravity.pairing (x i, y i) (a, b)) i
+'ExchangePhysics.ClockGravity.Projection.Response.twist_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Response.gram (h v : ExchangePhysics.ClockGravity.Dial) (q : ℝ) :
+  (1 + ExchangePhysics.ClockGravity.pairing h h) *
+      (ExchangePhysics.ClockGravity.tangentPrice h v v *
+          ExchangePhysics.ClockGravity.tangentPrice h (q • turn h) (q • turn h) -
+        ExchangePhysics.ClockGravity.tangentPrice h v (q • turn h) ^ 2) =
+    q ^ 2 * ExchangePhysics.ClockGravity.pairing h v ^ 2
+'ExchangePhysics.ClockGravity.Projection.Response.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Response.chart_line {Z q A B C dC : ℝ} (hz : 0 < Z) (state : Chart Z q A B C dC)
+  (rank : 0 < A * C - B ^ 2) : ratio A B C dC = q ^ 2 + C / Z
+'ExchangePhysics.ClockGravity.Projection.Response.chart_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.Response.deficit {Z k n A : ℝ} (hz : 0 < Z) (hk : 0 < k) (hn : 0 < n)
+  (state : Chart Z 1 A 0 (k * n) k) (rank : 0 < A * (k * n) - 0 ^ 2) : k / (4 * n) - A = k ^ 2 / (4 * (Z + k * n))
+'ExchangePhysics.ClockGravity.Projection.Response.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ExchangePhysics.ClockGravity.Projection.GasScale.JointCalibration : ℝ →
+  ℝ → ℝ → Set ℝ → (ℝ → ℝ) → (ExchangePhysics.ClockGravity.Dial → ExchangePhysics.ClockGravity.Dial → ℝ) → Prop :=
+fun k Z d densities observed T =>
+  ExchangePhysics.ClockGravity.Projection.StressMap T Z ∧
+    0 < k ∧ ∀ n ∈ densities, 0 < n ∧ observed n = deficitAt k n Z d
+def ExchangePhysics.ClockGravity.Projection.GasScale.common : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun R p w => ∀ᶠ (u : ℝ) in nhdsWithin 0 (Set.Ioi 0), R u = p + w * u ^ 2
+def MonadReader.read.{u, v} : {ρ : outParam (Type u)} → {m : Type u → Type v} → [self : MonadReader ρ m] → m ρ :=
+fun {ρ} m [self : MonadReader ρ m] => self.1
+def ExchangePhysics.ClockGravity.Projection.GasScale.read : ℝ → ℝ → ℝ → ℝ :=
+fun k n f => ratio (k / (4 * n) * f) 0 (k * n) k
+def ExchangePhysics.ClockGravity.Projection.GasScale.deficitAt : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun k n Z d => d + k ^ 2 / (4 * (Z + k * n))
+ExchangePhysics.ClockGravity.Projection.GasScale.static_ratio {k n f : ℝ} (hk : 0 < k) (hn : 0 < n) (hf : 0 < f) :
+  ExchangePhysics.ClockGravity.Projection.GasScale.read k n f = 1 / f
+'ExchangePhysics.ClockGravity.Projection.GasScale.static_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.native_line {k n f Z q : ℝ} (hk : 0 < k) (hn : 0 < n) (hf : 0 < f)
+  (hz : 0 < Z) (ch : Chart Z q (k / (4 * n) * f) 0 (k * n) k) : 1 / f = q ^ 2 + k * n / Z
+'ExchangePhysics.ClockGravity.Projection.GasScale.native_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.leading {R : ℝ → ℝ} {p w b : ℝ}
+  (base : Filter.Tendsto R (nhdsWithin 0 (Set.Ioi 0)) (nhds 1))
+  (slope : Filter.Tendsto (fun u => (R u - 1) / u) (nhdsWithin 0 (Set.Ioi 0)) (nhds b)) (same : common R p w) :
+  p = 1 ∧ b = 0
+'ExchangePhysics.ClockGravity.Projection.GasScale.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.invert_slope {f : ℝ → ℝ} {b : ℝ}
+  (base : Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhds 1))
+  (slope : Filter.Tendsto (fun u => (1 - f u) / u) (nhdsWithin 0 (Set.Ioi 0)) (nhds b)) :
+  Filter.Tendsto (fun u => (1 / f u - 1) / u) (nhdsWithin 0 (Set.Ioi 0)) (nhds b)
+'ExchangePhysics.ClockGravity.Projection.GasScale.invert_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.gas_obstruction {f : ℝ → ℝ} {b k N Z q : ℝ}
+  (base : Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhds 1))
+  (slope : Filter.Tendsto (fun u => (1 - f u) / u) (nhdsWithin 0 (Set.Ioi 0)) (nhds b)) (hb : b ≠ 0) (hk : 0 < k)
+  (hN : 0 < N) (hz : 0 < Z)
+  (realized : ∀ᶠ (u : ℝ) in nhdsWithin 0 (Set.Ioi 0), Chart Z q (k / (4 * (N * u ^ 2)) * f u) 0 (k * (N * u ^ 2)) k) :
+  False
+'ExchangePhysics.ClockGravity.Projection.GasScale.gas_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.line_zero (p w : ℝ) : contrast (p + w) (p + 4 * w) (p + 9 * w) = 0
+'ExchangePhysics.ClockGravity.Projection.GasScale.line_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.root_signal (p w x : ℝ) :
+  contrast (p + w + x) (p + 4 * w + 2 * x) (p + 9 * w + 3 * x) = 2 * x
+'ExchangePhysics.ClockGravity.Projection.GasScale.root_signal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.robust {p w x r s t e : ℝ} (margin : 8 * e < x)
+  (a : |r - (p + w + x)| ≤ e) (b : |s - (p + 4 * w + 2 * x)| ≤ e) (c : |t - (p + 9 * w + 3 * x)| ≤ e) :
+  0 < contrast r s t
+'ExchangePhysics.ClockGravity.Projection.GasScale.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.linear_rival (p k n Z W d known : ℝ) :
+  p + known + k * n / Z + d * n = p + known + k * n / W + (d + k / Z - k / W) * n
+'ExchangePhysics.ClockGravity.Projection.GasScale.linear_rival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.from_corrected {k n Z A d : ℝ} (hk : 0 < k) (hn : 0 < n) (hz : 0 < Z)
+  (ch : Chart Z 1 (A + d) 0 (k * n) k) (rank : 0 < (A + d) * (k * n) - 0 ^ 2) : k / (4 * n) - A = deficitAt k n Z d
+'ExchangePhysics.ClockGravity.Projection.GasScale.from_corrected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.spread {k n m Z : ℝ} (d : ℝ) (hk : 0 < k) (hn : 0 < n) (hm : 0 < m)
+  (hz : 0 < Z) : deficitAt k n Z d - deficitAt k m Z d = k ^ 3 * (m - n) / (4 * ((Z + k * n) * (Z + k * m)))
+'ExchangePhysics.ClockGravity.Projection.GasScale.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.recover {k n m Z d : ℝ} (hk : 0 < k) (hn : 0 < n) (hm : n < m)
+  (hz : 0 < Z) :
+  have diff := deficitAt k n Z d - deficitAt k m Z d;
+  0 < diff ∧ (√((k * (m - n)) ^ 2 + k ^ 3 * (m - n) / diff) - k * (m + n)) / 2 = Z
+'ExchangePhysics.ClockGravity.Projection.GasScale.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.resolution {k n m Z : ℝ} (d : ℝ) (hk : 0 < k) (hn : 0 < n) (hm : n < m)
+  (hz : 0 < Z) : deficitAt k n Z d - deficitAt k m Z d < k ^ 3 * (m - n) / (4 * Z ^ 2)
+'ExchangePhysics.ClockGravity.Projection.GasScale.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.drifting_rival (k n Z W d : ℝ) :
+  deficitAt k n Z d = deficitAt k n W (d + k ^ 2 / (4 * (Z + k * n)) - k ^ 2 / (4 * (W + k * n)))
+'ExchangePhysics.ClockGravity.Projection.GasScale.drifting_rival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ExchangePhysics.ClockGravity.Projection.GasScale.force : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun k n m diff => (√((k * (m - n)) ^ 2 + k ^ 3 * (m - n) / diff) - k * (m + n)) / 2
+ExchangePhysics.ClockGravity.Projection.GasScale.absolute {k Z d G c n m : ℝ} {densities : Set ℝ} {D : ℝ → ℝ}
+  {T : ExchangePhysics.ClockGravity.Dial → ExchangePhysics.ClockGravity.Dial → ℝ}
+  (joint : JointCalibration k Z d densities D T) (hn : n ∈ densities) (hm : m ∈ densities) (order : n < m)
+  {h v : ExchangePhysics.ClockGravity.Dial} (live : 0 < ExchangePhysics.ClockGravity.rateCost h v)
+  (gr : 8 * Real.pi * G * T h v = c ^ 4 * (2 * ExchangePhysics.ClockGravity.tangentPrice h v v)) :
+  0 < D n - D m ∧ force k n m (D n - D m) = Z ∧ G = c ^ 4 / (4 * Real.pi * force k n m (D n - D m))
+'ExchangePhysics.ClockGravity.Projection.GasScale.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.apparent {k n x c Z G : ℝ} (hn : 0 < n) (hk : 0 < k) (hx : 0 < x)
+  (hz : 0 < Z) (r : 1 + x = 1 + k * n / Z) (matchG : 4 * Real.pi * G * Z = c ^ 4) :
+  Z = k * n / x ∧ G = c ^ 4 * x / (4 * Real.pi * k * n)
+'ExchangePhysics.ClockGravity.Projection.GasScale.apparent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangePhysics.ClockGravity.Projection.GasScale.leading_ratio (k n x c : ℝ) :
+  c ^ 4 * x / (4 * Real.pi * k * n) = 3 * (c ^ 4 * (3 * x) / (4 * Real.pi * k * (9 * n)))
+'ExchangePhysics.ClockGravity.Projection.GasScale.leading_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

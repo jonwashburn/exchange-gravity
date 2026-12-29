@@ -1,11 +1,11 @@
-Gravity from Exchange v0.1
-2026-12-29T19:01:35.064106+00:00
+Gravity from Exchange v0.2
+2026-12-29T20:38:11.909408+00:00
 Lean 4.27.0-rc1 (2fcce7258eeb6e324366bc25f9058293b04b7547)
 Mathlib d7ea5678e6d426e87e9b4a65a48143c4874dc501
-Public.sha256 388757b492273ccacfe3dfb1adfa36644141373af9113db283719eec72a4133e
+Public.sha256 acc02484bd9783305c77dd2ffed7d7c8eaf7d19bb80b5acefad085dd5671423f
 Dependencies.sha256 0a21ca1112160c1320e3ce1580185d9716ce55adc6faadcfe34d0fdcbf4014ae
 lake build Gravity
-57 local modules built from source with cached Mathlib dependencies.
+Public modules built from source with cached Mathlib dependencies.
 lake env lean -DwarningAsError=true Audit.lean
 99 theorem signatures and axiom reports follow. The axioms used are a subset of propext, Classical.choice and Quot.sound.
 Audit output SHA-256 a770e85b65513e7e776bbcdd0a23076059cb1f5d99f65524d68167c9a8a61af8

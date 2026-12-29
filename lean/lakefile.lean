@@ -2,7 +2,7 @@ import Lake
 open Lake DSL
 
 package «exchange-gravity» where
-  version := v!"0.1.0"
+  version := v!"0.2.0"
   moreLeanArgs := #["-DwarningAsError=true"]
 
 require mathlib from git
@@ -18,6 +18,8 @@ lean_lib Reverse
 lean_lib Number
 lean_lib MatterProfile
 lean_lib PairPressure
+lean_lib Response
+lean_lib GasScale
 
 @[default_target]
 lean_lib Gravity
